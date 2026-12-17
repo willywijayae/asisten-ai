@@ -19,6 +19,7 @@ import { mcpHandler } from "./mcp";
 import { handleAuthorize } from "./oauth";
 import * as profile from "./profile";
 import { disabledJobs } from "./cron";
+import * as wa from "./wa";
 
 const HELP = `Halo! Aku asisten pribadimu 🤖
 
@@ -343,8 +344,14 @@ async function transcribe(env: Env, audio: ArrayBuffer): Promise<string> {
 async function handleCallback(env: Env, tg: Telegram, cq: TgCallbackQuery): Promise<void> {
   const [action, rawId] = (cq.data ?? "").split(":");
   const id = Number(rawId);
-  const t = await db.getTask(env.DB, id);
   const msg = cq.message!;
+  if (action === "wabot") {
+    const contact = await wa.setMode(env, id, "bot");
+    if (!contact) return tg.answerCallback(cq.id, "Kontak tidak ditemukan");
+    await tg.editText(msg.chat.id, msg.message_id, `${msg.text ?? ""}\n\n🤖 Sudah dikembalikan ke bot.`);
+    return tg.answerCallback(cq.id, "Bot aktif lagi untuk kontak ini");
+  }
+  const t = await db.getTask(env.DB, id);
   if (!t) return tg.answerCallback(cq.id, "Tugas tidak ditemukan");
 
   const tz = env.TIMEZONE_OFFSET;

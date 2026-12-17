@@ -13,6 +13,7 @@ Asisten AI pribadi ala "AI Chief of Staff" yang hidup di Telegram dan jalan di C
 - **Kenal kamu** — `/profil` memulai wawancara 5–7 pertanyaan; koreksi seperti "jangan panggil aku bro" disimpan sebagai preferensi permanen.
 - **Konteks otomatis** — setiap pesan otomatis dilengkapi catatan & tugas yang relevan (pencarian kata kunci, tanpa biaya AI), dan jawaban menyebut sumbernya.
 - **Privat** — bot hanya melayani `OWNER_CHAT_ID`; semua data ada di database D1 milikmu sendiri.
+- **WhatsApp CS** — bot CS terpisah untuk nomor WhatsApp toko: membalas pelanggan dari basis pengetahuan, mengoper komplain/bukti transfer ke kamu lewat Telegram. Lihat [WhatsApp CS](#whatsapp-cs).
 
 ## Website admin
 
@@ -24,6 +25,7 @@ Buka `https://asisten-ai.<subdomain>.workers.dev` → klik **Kirim kode ke Teleg
 - **Second Brain** — semua catatan, cari & filter per tag.
 - **Chat AI** — otak & riwayat yang sama dengan bot Telegram.
 - **Profil & Memori** — profil kamu (hasil wawancara `/profil` atau ditulis sendiri) dan daftar preferensi permanen; keduanya ikut dibaca di setiap percakapan.
+- **WhatsApp CS** — status gateway, daftar percakapan & isinya, tombol Bot/Manusia per kontak, editor basis pengetahuan, dan kotak *Coba bot*.
 - **Sistem** — status bot/webhook/model, kirim briefing manual, reset riwayat.
 
 ### Struktur tim AI
@@ -126,6 +128,18 @@ Izin yang diminta (minimal): baca Gmail, buat draf (bot **tidak pernah mengirim*
 
 Setelah terhubung, asisten bisa: mencari & membaca email, membuat draf balasan, mencari & membaca Docs/Sheets/Slides, dan menyimpan hasil ke Drive. Briefing pagi ikut merangkum email belum dibaca 24 jam terakhir.
 
+## WhatsApp CS
+
+Pelanggan chat ke nomor WhatsApp toko → `wa-gateway` (Baileys, jalan di VPS dengan pm2) meneruskan pesan ke Worker (`POST /api/wa/gateway/incoming`, header `x-wa-key`) → otak CS (`src/wa.ts`) menjawab lewat Hermes dengan prompt khusus CS + basis pengetahuan → gateway mengetik… lalu membalas.
+
+- Bot CS **tidak punya tool** dan tidak melihat tugas, catatan, memori, atau profil pemilik. Jawaban hanya dari basis pengetahuan (menu WhatsApp CS), dengan aturan aman kebijakan Meta/BPOM dan larangan mengarang harga/stok.
+- **Oper ke admin** (bot berhenti membalas kontak itu + notifikasi Telegram dengan tombol *Kembalikan ke bot*): komplain, minta bicara dengan orang, bilang sudah transfer, kirim gambar/voice note, info tidak ada di basis pengetahuan, atau otak AI gagal. Aturan kata kunci ada di `src/wa-rules.ts`.
+- Membalas sendiri dari HP dengan nomor toko → bot diam untuk kontak itu beberapa jam.
+- Tabel: `wa_contacts`, `wa_messages`, `wa_knowledge` (migrasi `0014_whatsapp_cs.sql`). Secret baru: `WA_GATEWAY_KEY`.
+- Di Kantor 3D muncul agen **CS WhatsApp** di Divisi Marketing.
+
+Panduan pasang lengkap dari nol (Worker, VPS, pairing, pm2): **[wa-gateway/README.md](wa-gateway/README.md)**.
+
 ## Pengaturan
 
 - `MODEL_FAST` — model Claude (Puter) untuk pekerjaan rutin: mencatat, tugas, pertanyaan singkat, briefing (default `claude-haiku-4-5`; bisa diganti `claude-sonnet-5-5`).
@@ -141,3 +155,4 @@ Setelah terhubung, asisten bisa: mencari & membaca email, membuat draf balasan, 
 - Google Calendar & Gmail (OAuth) supaya briefing ikut membaca jadwal dan email.
 - Notion sync.
 - WhatsApp: API resmi WhatsApp tidak bisa membaca chat pribadi, jadi untuk sekarang cukup forward pesan, screenshot, atau voice note ke bot.
+- WhatsApp CS Fase 2: membalas dari website, membaca gambar & voice note pelanggan, label lead dari iklan klik-ke-WA, follow-up otomatis untuk yang belum closing, dan laporan percakapan.

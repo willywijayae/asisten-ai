@@ -16,6 +16,7 @@ import * as intel from "./intel";
 import * as secrets from "./secrets";
 import * as cron from "./cron";
 import * as meta from "./meta";
+import * as wa from "./wa";
 
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
   Response.json(data, { status, headers: { "cache-control": "no-store", ...headers } });
@@ -261,6 +262,9 @@ async function route(req: Request, env: Env, url: URL, ctx: ExecutionContext): P
     }
   }
 
+  // WhatsApp CS: wa-gateway di VPS (pakai header x-wa-key, bukan sesi login).
+  if (path.startsWith("/wa/gateway/")) return wa.gatewayRoute(req, env, path);
+
   if (path === "/system" && method === "GET") {
     const tg = new Telegram(env.TELEGRAM_BOT_TOKEN);
     const [bot, webhook] = await Promise.all([
@@ -357,11 +361,13 @@ async function route(req: Request, env: Env, url: URL, ctx: ExecutionContext): P
 
   if (path === "/me") return json({ ok: true, name: env.OWNER_NAME || null });
 
+  if (path.startsWith("/wa/")) return wa.ownerRoute(req, env, path);
+
   if (path === "/summary" && method === "GET") {
     const now = new Date().toISOString();
     const [, todayEnd] = localDayRange(env.TIMEZONE_OFFSET, 0);
     const weekStart = localDayRange(env.TIMEZONE_OFFSET, -6)[0];
-    const [today, overdue, pending, open, doneWeek, notes, noteCount] = await Promise.all([
+    const [today, overdue, pending, open, doneWeek, notes, noteCount, waWaiting] = await Promise.all([
       db.listTasks(env.DB, { statuses: ["open"], dueFrom: now, dueTo: todayEnd }),
       db.listTasks(env.DB, { statuses: ["open"], overdueBefore: now }),
       db.listTasks(env.DB, { statuses: ["pending"] }),
@@ -369,9 +375,11 @@ async function route(req: Request, env: Env, url: URL, ctx: ExecutionContext): P
       db.listTasks(env.DB, { statuses: ["done"], doneFrom: weekStart, limit: 500 }),
       db.searchNotes(env.DB, "", 5),
       env.DB.prepare("SELECT count(*) AS n FROM notes").first<{ n: number }>(),
+      wa.waitingCount(env),
     ]);
     return json({
       counts: {
+        waWaiting,
         open: open.length,
         today: today.length,
         overdue: overdue.length,

@@ -14,7 +14,8 @@ export type AgentId =
   | "copywriter"
   | "konten"
   | "analis"
-  | "riset";
+  | "riset"
+  | "cs_wa";
 /** Tempat di kantor; "visit:<agen>" = menghampiri meja agen itu. */
 export type Spot = "board" | "cabinet" | "mail" | "profile" | "mboard" | `visit:${AgentId}`;
 export type Dept = "pimpinan" | "ops" | "marketing";
@@ -203,6 +204,17 @@ export const ROSTER: AgentDef[] = [
     reportsTo: "manajer_marketing",
     look: { skin: "#e0ac69", hair: "#4b5563", hairStyle: "short", top: "#0e7490", bottom: "#334155", extra: "cap", extraColor: "#0f172a" },
     desk: [16, 2.5],
+  },
+  {
+    id: "cs_wa",
+    name: "CS WhatsApp",
+    role: "Membalas chat pelanggan",
+    about: "Membalas chat pelanggan di WhatsApp toko hanya dari basis pengetahuan (menu WhatsApp CS). Komplain, bukti transfer, dan permintaan bicara dengan orang dioper ke pemilik lewat Telegram. Tidak bisa melihat tugas, catatan, atau memori pribadi.",
+    color: "#16a34a",
+    dept: "marketing",
+    reportsTo: "manajer_marketing",
+    look: { skin: "#c68642", hair: "#1f2937", hairStyle: "bun", top: "#16a34a", bottom: "#1e293b", extra: "headset", extraColor: "#f8fafc" },
+    desk: [19.4, 2.5],
   },
 ];
 

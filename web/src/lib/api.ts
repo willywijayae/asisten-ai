@@ -22,7 +22,7 @@ export interface Note {
 }
 
 export interface Summary {
-  counts: { open: number; today: number; overdue: number; pending: number; doneWeek: number; notes: number };
+  counts: { open: number; today: number; overdue: number; pending: number; doneWeek: number; notes: number; waWaiting?: number };
   today: Task[];
   overdue: Task[];
   pending: Task[];

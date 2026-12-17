@@ -463,6 +463,18 @@ function DeskProp({ def }: { def: AgentDef }) {
           <Mug x={0.58} color={def.color} />
         </group>
       );
+    case "cs_wa": // HP di dudukan + gelembung chat hijau
+      return (
+        <group position={[-0.55, 0, 0.05]}>
+          <Box size={[0.12, 0.04, 0.1]} position={[0, 0.77, 0]} color="#374151" />
+          <Box size={[0.09, 0.17, 0.012]} position={[0, 0.87, 0.02]} rotation={[-0.2, 0, 0]} color="#111827" />
+          <mesh position={[0, 0.88, 0.028]} rotation={[-0.2, 0, 0]}>
+            <planeGeometry args={[0.075, 0.15]} />
+            <meshBasicMaterial color="#25d366" toneMapped={false} />
+          </mesh>
+          <Mug x={1.13} color={def.color} />
+        </group>
+      );
     case "claude": // laptop tamu
       return (
         <group position={[-0.5, 0, 0.02]}>

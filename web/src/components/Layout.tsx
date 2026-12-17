@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Box, Brain, BarChart3, CheckSquare, Clapperboard, Lightbulb, Megaphone, Radar, LayoutDashboard, Menu, MessageCircle, Settings, UserRound, X, type LucideIcon } from "lucide-react";
+import { Box, Brain, BarChart3, CheckSquare, Clapperboard, Headset, Lightbulb, Megaphone, Radar, LayoutDashboard, Menu, MessageCircle, Settings, UserRound, X, type LucideIcon } from "lucide-react";
 import { useRouter } from "./app-context";
 
 export interface NavItem {
@@ -31,6 +31,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
       { path: "/studio", label: "Studio Konten", short: "Studio", icon: Clapperboard },
       { path: "/paid-ads", label: "Paid Ads", short: "Ads", icon: Megaphone },
       { path: "/meta-ads", label: "Meta Ads", short: "Meta", icon: BarChart3 },
+      { path: "/whatsapp", label: "WhatsApp CS", short: "WA CS", icon: Headset },
     ],
   },
   {

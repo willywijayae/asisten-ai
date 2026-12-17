@@ -18,6 +18,7 @@ export const AGENTS = [
   "konten",
   "analis",
   "riset",
+  "cs_wa",
 ] as const;
 export type AgentId = (typeof AGENTS)[number];
 export type ActivityKind = "start" | "step" | "done" | "error";

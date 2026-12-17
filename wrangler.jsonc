@@ -64,4 +64,5 @@
   }
   // Secrets (pakai `npx wrangler secret put <NAMA>`):
   //   TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, HERMES_API_ENDPOINT, HERMES_API_KEY
+  //   WA_GATEWAY_KEY (opsional, WhatsApp CS: kunci bersama dengan wa-gateway di VPS)
 }

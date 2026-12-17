@@ -57,4 +57,6 @@ export interface Env {
   /** Meta Marketing API (opsional, bisa diisi dari Pengaturan): sinkronisasi iklan sendiri. */
   META_ACCESS_TOKEN?: string;
   META_AD_ACCOUNT_ID?: string;
+  /** Kunci rahasia bersama dengan wa-gateway (VPS) untuk endpoint /api/wa/gateway/*. */
+  WA_GATEWAY_KEY?: string;
 }

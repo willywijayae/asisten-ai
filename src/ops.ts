@@ -16,6 +16,7 @@ const NAMES: Record<string, string> = {
   konten: "Perencana Konten",
   analis: "Analis Iklan",
   riset: "Riset",
+  cs_wa: "CS WhatsApp",
 };
 
 /** Laporan singkat 24 jam terakhir: kendala per agen, jatah Puter, beban kerja, tugas yang tertinggal. */

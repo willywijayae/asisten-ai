@@ -17,10 +17,12 @@ import { Studio } from "./pages/Studio";
 import { PaidAds } from "./pages/PaidAds";
 import { MetaAds } from "./pages/MetaAds";
 import { Intel } from "./pages/Intel";
+import { WhatsApp } from "./pages/WhatsApp";
 
 export function App() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [pending, setPending] = useState(0);
+  const [waWaiting, setWaWaiting] = useState(0);
   const { path, navigate } = useRouter();
   // Dicatat sekali di awal: halaman impor langsung menghapus #kunci dari URL.
   const [keyedImport] = useState(() => window.location.pathname.startsWith("/impor-iklan") && window.location.hash.includes("k="));
@@ -37,7 +39,10 @@ export function App() {
   // Badge jumlah tugas yang menunggu approval di navigasi.
   const refreshBadges = useCallback(() => {
     api<Summary>("/summary")
-      .then((s) => setPending(s.counts.pending))
+      .then((s) => {
+        setPending(s.counts.pending);
+        setWaWaiting(s.counts.waWaiting ?? 0);
+      })
       .catch(() => {});
   }, []);
   useEffect(() => {
@@ -63,6 +68,7 @@ export function App() {
   else if (path.startsWith("/meta-ads")) page = <MetaAds />;
   else if (path.startsWith("/paid-ads")) page = <PaidAds />;
   else if (path.startsWith("/intel")) page = <Intel />;
+  else if (path.startsWith("/whatsapp")) page = <WhatsApp />;
   else if (path.startsWith("/kantor")) page = <Office onChanged={refreshBadges} />;
   else if (path.startsWith("/tugas")) page = <Tasks onChanged={refreshBadges} />;
   else if (path.startsWith("/catatan")) page = <Notes />;
@@ -72,7 +78,7 @@ export function App() {
   else page = <Empty title="Halaman tidak ditemukan" />;
 
   return (
-    <Layout badges={{ "/tugas": pending }}>
+    <Layout badges={{ "/tugas": pending, "/whatsapp": waWaiting }}>
       {/* key → state halaman direset saat pindah menu */}
       <div key={path}>{page}</div>
     </Layout>

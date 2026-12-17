@@ -11,3 +11,7 @@ web/dist/
 .setup-secrets.tmp.json
 wrangler.jsonc.bak
 .env*
+
+# Sesi login WhatsApp gateway (jangan pernah di-commit)
+wa-gateway/auth/
+!wa-gateway/.env.example
